@@ -1,0 +1,111 @@
+{
+  "gecontroleerd_op": "2026-12-15",
+  "rijen": 15,
+  "in_orde": 15,
+  "resultaat": [
+    {
+      "id": "2022-begin",
+      "bron_url": "https://kansspelautoriteit.nl/jaarverslag-2022-eerste-volledig-jaar-online-kansspelen-beeld",
+      "http": 200,
+      "zin_gevonden": true
+    },
+    {
+      "id": "2022-03-08",
+      "bron_url": "https://kansspelautoriteit.nl/online-kansspelmarkt-de-stand-van-zaken",
+      "http": 200,
+      "zin_gevonden": true
+    },
+    {
+      "id": "2022-03-15",
+      "bron_url": "https://kansspelautoriteit.nl/meer-dan-10-000-registraties-cruks",
+      "http": 200,
+      "zin_gevonden": true
+    },
+    {
+      "id": "2022-08-02",
+      "bron_url": "https://kansspelautoriteit.nl/meer-dan-20-000-registraties-cruks",
+      "http": 200,
+      "zin_gevonden": true
+    },
+    {
+      "id": "2022-09-30",
+      "bron_url": "https://kansspelautoriteit.nl/markt-online-kansspelen-stabiel",
+      "http": 200,
+      "zin_gevonden": true
+    },
+    {
+      "id": "2023-begin",
+      "bron_url": "https://kansspelautoriteit.nl/jaarverslag-2023-bescherming-van-de-speler",
+      "http": 200,
+      "zin_gevonden": true,
+      "pdf_gelinkt": true,
+      "pdf_http": null
+    },
+    {
+      "id": "2023-03-15",
+      "bron_url": "https://kansspelautoriteit.nl/jaarverslag-2022-eerste-volledig-jaar-online-kansspelen-beeld",
+      "http": 200,
+      "zin_gevonden": true
+    },
+    {
+      "id": "2023-04-24",
+      "bron_url": "https://kansspelautoriteit.nl/vernieuwd-cruks-maakt-gokstop-beter-toegankelijk",
+      "http": 200,
+      "zin_gevonden": true
+    },
+    {
+      "id": "2023-04",
+      "bron_url": "https://kansspelautoriteit.nl/markt-online-kansspelen-groeit",
+      "http": 200,
+      "zin_gevonden": true
+    },
+    {
+      "id": "2023-eind",
+      "bron_url": "https://kansspelautoriteit.nl/jaarverslag-2023-bescherming-van-de-speler",
+      "http": 200,
+      "zin_gevonden": true,
+      "pdf_gelinkt": true,
+      "pdf_http": null
+    },
+    {
+      "id": "2024-01-26",
+      "bron_url": "https://kansspelautoriteit.nl/monitoringsrapportage-voorjaar-2024-nederlandse-online-kansspelmarkt-groeit-licht-door",
+      "http": 200,
+      "zin_gevonden": true,
+      "pdf_gelinkt": true,
+      "pdf_http": null
+    },
+    {
+      "id": "2024-eind",
+      "bron_url": "https://kansspelautoriteit.nl/kansspelautoriteit-zet-speler-centraal-jaarverslag-de-plannen-voor-2025-en-verder",
+      "http": 200,
+      "zin_gevonden": true,
+      "pdf_gelinkt": true,
+      "pdf_http": null
+    },
+    {
+      "id": "2025-01-17",
+      "bron_url": "https://kansspelautoriteit.nl/monitoringsrapportage-voorjaar-2025-toont-positief-effect-beleidsregel-verantwoord-spelen",
+      "http": 200,
+      "zin_gevonden": true,
+      "pdf_gelinkt": true,
+      "pdf_http": null
+    },
+    {
+      "id": "2025-08-18",
+      "bron_url": "https://kansspelautoriteit.nl/monitoringsrapportage-najaar-2025-kentering-de-marktontwikkeling-zorgen-over-aandeel-illegaal",
+      "http": 200,
+      "zin_gevonden": true,
+      "pdf_gelinkt": true,
+      "pdf_http": null
+    },
+    {
+      "id": "2025-eind",
+      "bron_url": "https://kansspelautoriteit.nl/jaarverslag-2025-beschermen-tegen-gokschade",
+      "http": 200,
+      "zin_gevonden": true,
+      "pdf_gelinkt": true,
+      "pdf_http": null
+    }
+  ]
+}
