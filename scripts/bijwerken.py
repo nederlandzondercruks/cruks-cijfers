@@ -10,6 +10,9 @@ Gebruik:
   python -I scripts/bijwerken.py --controleer               bronnen lezen en data/status.json schrijven
   python -I scripts/bijwerken.py --controleer --map <map>   opgeslagen pagina's (map met _log.tsv) lezen in plaats van het web
   python -I scripts/bijwerken.py --csv                      data/cijfers.csv opnieuw maken
+  python -I scripts/bijwerken.py --controleer --zoek-nieuw  ook de nieuwslijst van de KSA lezen en nieuwe berichten over Cruks of een
+                                                            gokstop (en jaarverslagen en monitoringsrapportages) melden als KANDIDAAT;
+                                                            er wordt nooit een cijfer overgenomen
 
 Alleen de standaardbibliotheek. Hoogstens 1 verzoek per seconde, een eigen User-Agent, robots.txt gevolgd. Een site die
 geautomatiseerd lezen verbiedt, lezen we niet.
@@ -129,6 +132,58 @@ def schrijf_csv(rijen, pad):
             w.writerow([r[v] for v in VELDEN])
 
 
+# ---------- nieuwe publicaties zoeken: alleen melden, nooit een cijfer overnemen (een mens leest het rapport) ----------
+NIEUWS = "https://" + HOST + "/nieuws"
+MAX_NIEUWSPAGINAS = 60
+TITEL_RAPPORT = re.compile(r"jaarverslag|monitoringsrapportage|registraties|inschrijvingen|ingeschreven", re.I)
+TEKST_CRUKS = re.compile(r"cruks|gokstop|gokpauze", re.I)
+
+
+def lees_nieuwslijst(raw):
+    uit = []
+    for a in re.findall(r'(?s)<article class="node node--news node--teaser.*?</article>', raw):
+        link = re.search(r'href="([^"]+)"', a)
+        titel = re.search(r'node--teaser__link"[^>]*>(.*?)</a>', a, re.S)
+        dag = re.search(r'datetime="(\d{4}-\d\d-\d\d)', a)
+        if link and titel and dag:
+            uit.append({"url": urllib.parse.urljoin("https://" + HOST + "/", html.unescape(link.group(1))),
+                        "titel": " ".join(html.unescape(re.sub(r"<[^>]+>", "", titel.group(1))).split()), "datum": dag.group(1)})
+    return uit
+
+
+def zoek_nieuw(rijen, lees, max_paginas=MAX_NIEUWSPAGINAS):
+    """Leest de nieuwslijst van de KSA tot de datum van de laatste rij en meldt elk nieuw bericht dat over Cruks of een
+    gokstop gaat of een jaarverslag of monitoringsrapportage is. De pagina's lezen we met de robots-regels van de KSA
+    (een pagina die robots.txt verbiedt wordt als kandidaat gemeld zonder gelezen te zijn). Geeft (kandidaten, fouten)."""
+    grens = max(r["gepubliceerd_op"] for r in rijen)
+    bekend = {r["bron_url"] for r in rijen}
+    items, fouten = [], []
+    for p in range(max_paginas):
+        status, tekst = lees("%s?page=%d" % (NIEUWS, p))
+        if status != 200:
+            fouten.append("nieuwslijst pagina %d: %s" % (p, status))
+            break
+        lijst = lees_nieuwslijst(tekst)
+        if not lijst:
+            break
+        items += lijst
+        if min(i["datum"] for i in lijst) < grens:
+            break
+    kandidaten = []
+    for it in items:
+        if it["datum"] < grens or it["url"] in bekend:
+            continue
+        if TITEL_RAPPORT.search(it["titel"]) or TEKST_CRUKS.search(it["titel"]):
+            kandidaten.append(it)
+            continue
+        status, tekst = lees(it["url"])
+        if status == 200 and TEKST_CRUKS.search(zichtbaar(tekst)):
+            kandidaten.append(it)
+        elif status not in (200, 403):
+            fouten.append("%s: %s" % (it["url"], status))
+    return kandidaten, fouten
+
+
 class Lezer:
     """1 verzoek per seconde, robots.txt gevolgd, desnoods via curl en een socks-proxy."""
 
@@ -197,7 +252,7 @@ class Lezer:
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    for k in ("--valideer", "--controleer", "--csv"):
+    for k in ("--valideer", "--controleer", "--csv", "--zoek-nieuw"):
         ap.add_argument(k, action="store_true")
     ap.add_argument("--map")
     a = ap.parse_args(argv)
@@ -211,6 +266,12 @@ def main(argv=None):
         return 1 if f else 0
     if a.controleer:
         lezer = Lezer(a.map)
+        if a.zoek_nieuw:
+            kandidaten, zoekfouten = zoek_nieuw(rijen, lezer.get)
+            for k in kandidaten:
+                print("KANDIDAAT\t%s\t%s\t%s" % (k["datum"], k["url"], k["titel"]))
+            for f in zoekfouten:
+                print("FOUT\t" + f)
         res = []
         for r in rijen:
             x = controleer_rij(r, lezer.get)

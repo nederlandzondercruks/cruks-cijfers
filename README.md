@@ -42,6 +42,7 @@ Een nieuw cijfer leest een mens uit het rapport; hij voegt de rij toe met bron e
 ```
 python -I scripts/bijwerken.py --valideer       # opbouw controleren
 python -I scripts/bijwerken.py --controleer     # bronnen lezen, schrijft data/status.json
+python -I scripts/bijwerken.py --controleer --zoek-nieuw   # ook nieuwe KSA-berichten over Cruks melden (neemt nooit een cijfer over)
 python -I scripts/bijwerken.py --csv            # CSV opnieuw maken
 ```
 
